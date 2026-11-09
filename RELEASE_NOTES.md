@@ -1,8 +1,23 @@
 # Release Notes
 
-## Dependency refresh
+## Dependency refresh (STAF.UI.API 4.4.5)
 
-Direct package references in `STAFTests/STAF.Selenium.Tests.csproj` are on the latest versions. The project still targets **net10.0**.
+Direct package references in `STAFTests/STAF.Selenium.Tests.csproj` are on the latest stable versions. The project still targets **net10.0**. STAF.UI.API **4.4.5** does not change the public API. **MSTest.TestFramework** and **MSTest.TestAdapter** both move to **4.5.2**; an older pin fails restore with **NU1605**.
+
+| Package | Previous | Updated |
+|---------|----------|---------|
+| STAF.UI.API | 4.4.4 | 4.4.5 |
+| Microsoft.NET.Test.Sdk | 18.10.1 | 18.11.0 |
+| MSTest.TestAdapter | 4.4.1 | 4.5.2 |
+| MSTest.TestFramework | 4.4.1 | 4.5.2 |
+| RestSharp | 114.0.0 | 114.1.0 |
+| HtmlAgilityPack | 1.13.0 | 1.13.1 |
+
+STAF.UI.API 4.4.5 also updates packages it brings in: Selenium.WebDriver and Selenium.Support **4.52.0**, Microsoft.Data.SqlClient **7.1.1**, Deque.AxeCore.Selenium **4.14.0**, Microsoft.Extensions.Configuration.Json **10.0.14**, and System.Security.Cryptography.Pkcs **10.0.14** (replacing the vulnerable 9.0.18 build). ClosedXML stays at **0.105.1**.
+
+## Dependency refresh (STAF.UI.API 4.4.4)
+
+Direct package references in `STAFTests/STAF.Selenium.Tests.csproj` were updated as follows. The project still targets **net10.0**.
 
 | Package | Previous | Updated |
 |---------|----------|---------|

@@ -101,12 +101,12 @@ Symbol index: `docs/ai/ai-index.json` — refresh with `pwsh tools/UpdateAiIndex
 
 | Package | Version |
 |---------|---------|
-| STAF.UI.API | 4.4.4 |
-| Microsoft.NET.Test.Sdk | 18.10.1 |
-| MSTest.TestAdapter | 4.4.1 |
-| MSTest.TestFramework | 4.4.1 |
-| RestSharp | 114.0.0 |
-| HtmlAgilityPack | 1.13.0 |
+| STAF.UI.API | 4.4.5 |
+| Microsoft.NET.Test.Sdk | 18.11.0 |
+| MSTest.TestAdapter | 4.5.2 |
+| MSTest.TestFramework | 4.5.2 |
+| RestSharp | 114.1.0 |
+| HtmlAgilityPack | 1.13.1 |
 
 ---
 
