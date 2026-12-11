@@ -3,6 +3,10 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Local tracker credentials (copy the *.local.example.json files). Never commit.
+STAFTests/ado.local.json
+STAFTests/jira.local.json
+
 # User-specific files
 *.rsuser
 *.suo

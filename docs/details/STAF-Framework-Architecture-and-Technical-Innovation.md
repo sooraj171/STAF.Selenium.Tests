@@ -64,7 +64,7 @@ The system is composed of the following layers, with clear separation of respons
 
 1. The **user** submits a prompt in the IDE.
 2. The **IDE (AI + MCP client)** may call **tools** provided by the **MCP Agent**.
-3. The **MCP Agent** runs as a **separate process**, started by the IDE via configuration (e.g., `.cursor/mcp.json`, `.vscode/mcp.json`), and communicates over **stdio** using the Model Context Protocol.
+3. The **MCP Agent** runs as a **separate process**, started by the IDE via configuration (e.g., `.cursor/mcp.json`, solution `.mcp.json`), and communicates over **stdio** using the Model Context Protocol.
 4. **Runtime tools:** The Agent can drive a browser (start, navigate, click, type, screenshot) via Selenium WebDriver.
 5. **Code-generation tools:** The Agent returns **STAF-conformant** C# (e.g., PageBaseClass, FindAppElement, ReportResult, TestBaseClass). The AI/IDE may then create or edit files in the repository.
 6. **Test execution:** The STAF test project runs under MSTest independently of the MCP Agent. The Agent does not execute tests.
@@ -77,7 +77,7 @@ The **MCP (Model Context Protocol) Agent** (“selenium-staf”) is:
 
 - A **separate executable** (e.g., `mcp-sharp-staf-selenium.exe`), supplied in the STAF.Selenium.Tests repository.
 - **Optional:** The test framework builds and runs without it.
-- **Configurable** via `.cursor/mcp.json` or `.vscode/mcp.json`; no additional SDK is required to run the Agent.
+- **Configurable** via `.cursor/mcp.json` or solution `.mcp.json`; no additional SDK is required to run the Agent.
 - **Bounded:** It does not execute the test suite, does not access source code except through the code it returns to the AI, and does not store or train on user data.
 
 This design supports both technical audit (clear boundaries, standard protocol) and compliance review (no implicit data collection or test execution by the Agent).
@@ -122,7 +122,7 @@ The following subsections describe the **distinctive technical contributions** o
 
 **Innovation:** The reference implementation (STAF.Selenium.Tests) ships with:
 
-1. **Preconfigured MCP** — `.cursor/mcp.json` and `.vscode/mcp.json` point to the included Agent executable.
+1. **Preconfigured MCP** — `.cursor/mcp.json` and solution `.mcp.json` point to the included Agent executable.
 2. **Self-contained MCP Agent** — A published executable in `MCPAgent/publish/` that runs without requiring a .NET SDK on the host.
 3. **No mandatory extra SDK** — The developer clones the repository, opens it in Cursor or VS Code, and can use AI-driven browser control and STAF code generation without additional setup.
 

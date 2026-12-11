@@ -21,6 +21,7 @@ description: >-
 | New page/action/test | `ai-index.json` + **one** golden `.cs` from index `goldenExamples` |
 | Framework depth (parallel, reporting map) | `docs/ai/ai-instructions.md` |
 | UI test skill workflow | `.cursor/skills/staf-ui-test/SKILL.md` |
+| Azure DevOps or Jira test case → draft UI test | `.cursor/skills/staf-ado-testcase/SKILL.md` |
 | API test skill workflow | `.cursor/skills/staf-api-test/SKILL.md` |
 | Page/action skill workflow | `.cursor/skills/staf-page-action/SKILL.md` |
 

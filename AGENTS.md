@@ -50,8 +50,8 @@ After adding types: update `docs/ai/ai-index.json`; validate with `pwsh tools/Up
 | Tool | Instructions |
 |------|----------------|
 | **Cursor** | `.cursor/rules/*.mdc` (always-on + file-scoped); skills in `.cursor/skills/`; MCP: `.cursor/mcp.json` |
-| **VS Code Copilot** | `.github/copilot-instructions.md`; MCP: `.vscode/mcp.json` |
-| **Visual Studio Copilot** | `.github/copilot-instructions.md`; **custom agents** in `.github/agents/*.agent.md`; MCP: `.mcp.json` |
+| **VS Code Copilot** | `.github/copilot-instructions.md`; MCP: solution `.mcp.json` (`mcpServers`) |
+| **Visual Studio Copilot** | `.github/copilot-instructions.md`; **custom agents** in `.github/agents/*.agent.md`; MCP: solution `.mcp.json` (`servers`) |
 
 ### Visual Studio custom agents (UI & API)
 

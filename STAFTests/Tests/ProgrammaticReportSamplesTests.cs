@@ -1,24 +1,63 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using STAF;
 using STAF.CF;
+using System;
+using System.IO;
 
 namespace STAFTests
 {
     /// <summary>
-    /// Sample for STAF programmatic HTML reports: TestReportGenerator and TestResultData.
-    /// Use when you need custom report layout or data (test name, result, time, messages, screenshots).
+    /// Builds one HTML report with TestReportGenerator and TestResultData.
     /// </summary>
     [TestClass]
     public class ProgrammaticReportSamplesTests : TestBaseAPI
     {
         [TestMethod]
-        public void Sample_Programmatic_Report_Documentation()
+        public void Sample_Programmatic_Report_WritesHtml()
         {
-            // STAF provides TestReportGenerator and TestResultData for building custom HTML reports.
-            // Example usage (when generating reports outside assembly summary):
-            //   var data = new TestResultData { TestName = "...", Result = "Pass", ... };
-            //   TestReportGenerator.GenerateReport(data, outputPath);
-            // See STAF documentation for TestResultData properties and TestReportGenerator API.
-            ReportResultAPI.ReportResultPass(TestContext, "ProgrammaticReport", "Programmatic report sample: use TestReportGenerator and TestResultData for custom HTML reports. See framework docs.");
+            string reportPath = Path.Combine(Path.GetTempPath(), "STAF_Report_" + Guid.NewGuid().ToString("N")[..8] + ".html");
+            var data = new TestResultData
+            {
+                TestName = "Programmatic report sample",
+                Result = "Pass",
+                TotalTime = "0s",
+                Filters = new[] { "sample" },
+                Groups = new[]
+                {
+                    new TestGroup
+                    {
+                        Name = "Sample",
+                        StartTime = "0s",
+                        EndTime = "0s",
+                        Result = "Pass",
+                        Items = new[]
+                        {
+                            new TestItem
+                            {
+                                Name = "Generate report",
+                                StartTime = "0s",
+                                EndTime = "0s",
+                                Result = "Pass",
+                                Messages = new[] { new TestMessage { Text = "Report file created.", Type = "Pass" } },
+                                ScreenShots = Array.Empty<string>()
+                            }
+                        }
+                    }
+                }
+            };
+
+            try
+            {
+                TestReportGenerator.GenerateTestReport(reportPath, data);
+                Assert.IsTrue(File.Exists(reportPath), "GenerateTestReport should write an HTML file.");
+                string html = File.ReadAllText(reportPath);
+                Assert.IsTrue(html.Contains("Programmatic report sample"), "Report should include the test name.");
+                ReportResultAPI.ReportResultPass(TestContext, "ProgrammaticReport", "TestReportGenerator wrote " + reportPath);
+            }
+            finally
+            {
+                try { if (File.Exists(reportPath)) File.Delete(reportPath); } catch { }
+            }
         }
     }
 }

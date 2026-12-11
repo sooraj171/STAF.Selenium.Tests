@@ -1,4 +1,28 @@
 {
+  "mcpServers": {
+    "selenium-staf": {
+      "type": "stdio",
+      "command": "MCPAgent/publish/mcp-sharp-staf-selenium.exe",
+      "args": [],
+      "tools": ["*"]
+    },
+    "azure-devops": {
+      "type": "stdio",
+      "command": "MCPAgent/AzureDevOps/AzureDevOps.Mcp.Server.exe",
+      "args": ["${ADO_ORG}", "-a", "interactive", "-d", "all"],
+      "env": {
+        "ado_mcp_project": "",
+        "ado_mcp_team": ""
+      },
+      "tools": ["*"]
+    },
+    "playwright-csharp": {
+      "type": "stdio",
+      "command": "../STAF.Playwright.Tests/MCPAgent/PlaywrightCSharpMcp.exe",
+      "args": [],
+      "tools": ["*"]
+    }
+  },
   "inputs": [
     {
       "id": "ado_org",
@@ -8,6 +32,7 @@
   ],
   "servers": {
     "selenium-staf": {
+      "type": "stdio",
       "command": "MCPAgent/publish/mcp-sharp-staf-selenium.exe",
       "args": []
     },
@@ -19,6 +44,11 @@
         "ado_mcp_project": "",
         "ado_mcp_team": ""
       }
+    },
+    "playwright-csharp": {
+      "type": "stdio",
+      "command": "../STAF.Playwright.Tests/MCPAgent/PlaywrightCSharpMcp.exe",
+      "args": []
     }
   }
 }

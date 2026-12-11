@@ -4,34 +4,22 @@ using STAF.CF;
 namespace STAFTests
 {
     [TestClass]
-    public class GoogleSearchTest: TestBaseClass
+    public class GoogleSearchTest : TestBaseClass
     {
-        // Google flows are environment-dependent: CAPTCHA or UI changes can cause intermittent failures.
-
+        /// <summary>
+        /// One Google UI flow: home, search, first result, LinkedIn.
+        /// Failure is expected when Google shows consent, CAPTCHA, or a changed results layout.
+        /// </summary>
         [TestMethod]
         public void VerifyGoogleSearch()
         {
             driver.Navigate().GoToUrl(TestContext.Properties["url"].ToString());
-            GoogleHome pgG = new GoogleHome(driver, TestContext);
-            pgG.verifyGoogleHomePageIsDispalyed()
+
+            new GoogleHome(driver, TestContext)
+                .verifyGoogleHomePageIsDispalyed()
                 .enterSearchTerm(TestContext.Properties["searchText"].ToString())
                 .selectFirstItemFromResult()
-                .verifyLinkedInHomePageIsDispalyed()
-                ;
+                .verifyLinkedInHomePageIsDispalyed();
         }
-
-        [TestMethod]
-        public void VerifyAmelyaSearch()
-        {
-            driver.Navigate().GoToUrl(TestContext.Properties["url"].ToString());
-            GoogleHome pgG = new GoogleHome(driver, TestContext);
-            pgG.verifyGoogleHomePageIsDispalyed()
-                .enterSearchTerm("Amelya")
-                .selectFirstItemFromResult()
-                //.verifyLinkedInHomePageIsDispalyed() //uncomment tihs line to see screen shot on failure
-                ;
-        }
-
-
     }
 }

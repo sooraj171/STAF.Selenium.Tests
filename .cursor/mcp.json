@@ -11,6 +11,10 @@
         "ado_mcp_project": "",
         "ado_mcp_team": ""
       }
+    },
+    "playwright-csharp": {
+      "command": "../STAF.Playwright.Tests/MCPAgent/PlaywrightCSharpMcp.exe",
+      "args": []
     }
   },
   "inputs": [

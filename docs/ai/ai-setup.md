@@ -37,7 +37,7 @@ These add **deltas** on top of the always-on framework rule (no duplicate wall o
 ## MCP (browser + codegen)
 
 1. Restart editor after clone.
-2. Confirm **selenium-staf** in MCP panel (config: `.cursor/mcp.json` or `.vscode/mcp.json`).
+2. Confirm **selenium-staf** in the MCP panel (Cursor: `.cursor/mcp.json`; VS Code and Visual Studio: solution `.mcp.json`).
 3. Combine MCP with instructions: *"Use selenium-staf to open purl, then generate a TestBaseClass test using Login action pattern."*
 
 ## VS Code Copilot tips

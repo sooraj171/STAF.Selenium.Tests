@@ -9,21 +9,32 @@ This folder ships two local MCP servers. Both use **stdio** (stdin/stdout). No p
 
 ## Checked-in configuration
 
-| Editor | File |
-|--------|------|
-| Cursor | [.cursor/mcp.json](../.cursor/mcp.json) |
-| VS Code | [.vscode/mcp.json](../.vscode/mcp.json) |
-| Visual Studio | [.mcp.json](../.mcp.json) |
-
 Open the solution from the repo root (the folder that contains `STAF.Selenium.Tests.sln` and `MCPAgent/`).
 
-**selenium-staf** (all three files):
+| Editor | File | Server object |
+|--------|------|----------------|
+| Cursor | [.cursor/mcp.json](../.cursor/mcp.json) | `mcpServers` |
+| VS Code | [.mcp.json](../.mcp.json) (solution root) | `mcpServers` |
+| Visual Studio | [.mcp.json](../.mcp.json) (solution root) | `servers` |
+
+VS Code Copilot reads the solution-root `.mcp.json` directly. `.vscode/mcp.json` is not used.
+
+**selenium-staf** (all three editors):
 
 ```json
 "command": "MCPAgent/publish/mcp-sharp-staf-selenium.exe"
 ```
 
-**azure-devops** prompts for the organization (`ado_org`), signs in interactively, and enables every domain:
+**azure-devops** signs in interactively and enables every domain.
+
+VS Code uses the portable `mcpServers` entry. Set the `ADO_ORG` environment variable to the organization name (for example `contoso`). Portable config does not support `${input:...}` prompts.
+
+```json
+"command": "MCPAgent/AzureDevOps/AzureDevOps.Mcp.Server.exe",
+"args": ["${ADO_ORG}", "-a", "interactive", "-d", "all"]
+```
+
+Cursor and Visual Studio still prompt for the organization (`ado_org`):
 
 ```json
 "command": "MCPAgent/AzureDevOps/AzureDevOps.Mcp.Server.exe",
@@ -41,14 +52,14 @@ Config is in `.cursor/mcp.json` (`mcpServers`). On first use, approve **selenium
 
 ### VS Code
 
-Config is in `.vscode/mcp.json` (`servers`). Start or enable both servers from the MCP panel. The `ado_org` input asks for the organization name.
+Config is the `mcpServers` object in the solution-root `.mcp.json`. Start or enable both servers from the MCP panel. Set `ADO_ORG` before **azure-devops** starts. `.vscode/mcp.json` is not read.
 
 ### Visual Studio (Copilot Agent mode)
 
-Config is in the repo-root `.mcp.json` (`servers`). GitHub Copilot discovers it when the solution is opened from the repo root.
+Config is the `servers` object in the same solution-root `.mcp.json`. GitHub Copilot discovers it when the solution is opened from the repo root. The `ado_org` input asks for the organization name.
 
 - **GitHub Copilot Chat** → mode **Agent** → enable **selenium-staf** and **azure-devops** when prompted.
-- Optional: merge the same servers into `%USERPROFILE%\.mcp.json` for a user-wide config, or into `.vs/mcp.json` if you need an absolute path to an exe.
+- Optional: merge the same `servers` block into `%USERPROFILE%\.mcp.json` for a user-wide config, or into `.vs/mcp.json` if you need an absolute path to an exe.
 
 ## Using the servers in another project
 
@@ -60,8 +71,8 @@ Copy `MCPAgent/publish/` for **selenium-staf**, and `MCPAgent/AzureDevOps/` for 
 
 Example fragments:
 
-- [mcp-config.example.json](mcp-config.example.json) — selenium-staf
-- [AzureDevOps/mcp-config.example.json](AzureDevOps/mcp-config.example.json) — azure-devops
+- [mcp-config.example.json](mcp-config.example.json) — selenium-staf (`mcpServers`)
+- [AzureDevOps/mcp-config.example.json](AzureDevOps/mcp-config.example.json) — azure-devops (`servers` + `inputs`, Visual Studio)
 
 ## What is not in this folder
 

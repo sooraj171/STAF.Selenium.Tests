@@ -13,7 +13,7 @@ This document describes the **technical architecture** of the **STAF.Selenium.Te
 **In plain terms:**
 
 - **What it is:** A test automation framework (STAF) that runs Selenium UI tests and API tests, plus an optional **MCP Agent**—a small, self-contained program that runs inside AI-powered editors (Cursor, VS Code). The Agent lets the AI assistant both **control a browser** (navigate, click, type, screenshot) and **generate test code** that follows the framework’s conventions.
-- **How MCP is used:** The MCP Agent is a **separate executable** (`mcp-sharp-staf-selenium.exe`) configured in the editor (`.cursor/mcp.json`, `.vscode/mcp.json`). When the user asks the AI to automate a browser or write tests, the editor talks to this executable over the **Model Context Protocol**. The Agent does not modify the test framework itself; it exposes **tools** (e.g., “start browser,” “generate STAF code”) that the AI can call. All generated code is standard C# and follows the framework’s existing patterns (Page Object Model, reporting, base classes).
+- **How MCP is used:** The MCP Agent is a **separate executable** (`mcp-sharp-staf-selenium.exe`) configured in the editor (`.cursor/mcp.json`, solution `.mcp.json`). When the user asks the AI to automate a browser or write tests, the editor talks to this executable over the **Model Context Protocol**. The Agent does not modify the test framework itself; it exposes **tools** (e.g., “start browser,” “generate STAF code”) that the AI can call. All generated code is standard C# and follows the framework’s existing patterns (Page Object Model, reporting, base classes).
 - **Novelty:** The combination of (1) a **single MCP server** that provides both **runtime browser control** and **framework-aware code generation**, (2) **STAF-specific** code generation (Pages, Actions, Tests, ReportResult, FindAppElement), and (3) **out-of-box** integration (preconfigured MCP, self-contained exe, no extra SDK) is what makes this approach distinctive. See Section 4 for a detailed novelty summary.
 
 This architecture is suitable for **attorney or compliance review** (clear boundaries, no training on user data, standard protocols) and for **technical architect review** (diagrams, data flow, and design rationale below). A formal document for **academic and legal review** (architecture description and technical innovations) is provided in [STAF-Framework-Architecture-and-Technical-Innovation.md](STAF-Framework-Architecture-and-Technical-Innovation.md).
@@ -29,7 +29,7 @@ This architecture is suitable for **attorney or compliance review** (clear bound
 | **STAF Test Project** | MSTest-based test suite using STAF.UI.API (Selenium, reporting, Page Object Model, API/Excel/DB helpers). | `STAFTests/` (C# project) |
 | **STAF.UI.API** | NuGet package: TestBaseClass, PageBaseClass, ReportResult, ReportElement, HTML reporting, ExcelDriver, DbHelper, Axe accessibility. | Package reference |
 | **MCP Agent** | Model Context Protocol server: browser automation tools + STAF code-generation tools. Runs as a separate process, invoked by the IDE. | `MCPAgent/publish/mcp-sharp-staf-selenium.exe` |
-| **IDE MCP config** | Tells Cursor/VS Code how to start the MCP server (command, args). | `.cursor/mcp.json`, `.vscode/mcp.json` |
+| **IDE MCP config** | Tells Cursor/VS Code how to start the MCP server (command, args). | `.cursor/mcp.json`, solution `.mcp.json` |
 | **Test config** | Browser, URLs, credentials, parallelization, reporting. | `testrunsetting.runsettings`, `appsettings.json` |
 
 ### 2.2 Architecture Diagram
@@ -98,7 +98,7 @@ The **MCP Agent** is a **Model Context Protocol (MCP) server** named **selenium-
 | Step | Actor | Action |
 |------|--------|--------|
 | 1 | Developer | Opens the STAF.Selenium.Tests solution in Cursor or VS Code. |
-| 2 | IDE | Reads `.cursor/mcp.json` or `.vscode/mcp.json` and starts the MCP server process: `MCPAgent/publish/mcp-sharp-staf-selenium.exe`. |
+| 2 | IDE | Reads `.cursor/mcp.json` (Cursor) or solution `.mcp.json` (VS Code) and starts the MCP server process: `MCPAgent/publish/mcp-sharp-staf-selenium.exe`. |
 | 3 | IDE | Establishes an MCP session (JSON-RPC over stdio) with the **selenium-staf** server. |
 | 4 | Developer | Asks the AI (in chat) to, for example: “Use selenium-staf to generate a STAF login test” or “Open Chrome, go to example.com, and take a screenshot.” |
 | 5 | AI (Composer/Agent) | Decides to call one or more **tools** exposed by the selenium-staf server. |
@@ -123,7 +123,7 @@ Detailed tool lists and parameters are in [MCPAgent/README.md](../MCPAgent/READM
 ### 3.4 Configuration (Reproducibility)
 
 - **Cursor:** `.cursor/mcp.json` → `"command": "MCPAgent/publish/mcp-sharp-staf-selenium.exe"`.
-- **VS Code:** `.vscode/mcp.json` → same command.
+- **VS Code:** solution `.mcp.json` (`mcpServers`) → same command. Set `ADO_ORG` for **azure-devops**.
 - **Rebuild:** If the MCP server source is available, run `.\MCPAgent\build-mcp-agent.ps1` to republish the exe into `MCPAgent/publish/`.
 
 This gives a **reproducible, versioned** integration: the same repo commit includes both the test framework and the MCP Agent binary used for AI-assisted development.
@@ -149,7 +149,7 @@ The following points summarize what is **novel or distinctive** about this Selen
 
 ### 4.3 Out-of-Box AI Integration
 
-- **What:** The repository ships with (1) preconfigured MCP in `.cursor/mcp.json` and `.vscode/mcp.json`, (2) a self-contained MCP Agent exe in `MCPAgent/publish/`, and (3) no requirement for a .NET SDK to run the Agent.
+- **What:** The repository ships with (1) preconfigured MCP in `.cursor/mcp.json` and solution `.mcp.json`, (2) a self-contained MCP Agent exe in `MCPAgent/publish/`, and (3) no requirement for a .NET SDK to run the Agent.
 - **Why it matters:** A developer can clone the repo, open it in Cursor or VS Code, and immediately use AI to control the browser or generate STAF code. This lowers adoption cost and makes the “MCP + STAF” combination a first-class part of the framework’s offering.
 
 ### 4.4 Clear Separation of Concerns

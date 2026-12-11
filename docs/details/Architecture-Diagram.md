@@ -118,7 +118,7 @@ flowchart TB
 | Layer | Responsibility |
 |-------|----------------|
 | **User** | Asks the AI (in natural language) to automate the browser or generate STAF tests. |
-| **IDE (Cursor/VS Code)** | Runs the AI model and MCP client; starts the MCP Agent via `.cursor/mcp.json` / `.vscode/mcp.json`. |
+| **IDE (Cursor/VS Code)** | Runs the AI model and MCP client; starts the MCP Agent via `.cursor/mcp.json` / solution `.mcp.json`. |
 | **MCP Agent** | Exposes tools: (1) runtime—control browser via Selenium; (2) code-gen—return STAF-conformant C#. Communicates with IDE over MCP (JSON-RPC over stdio). |
 | **Browser** | Started and controlled by the MCP Agent when runtime tools are used. |
 | **STAF.Selenium.Tests** | MSTest project using STAF.UI.API; receives generated or hand-written Pages, Actions, and Tests; runs via `dotnet test` or IDE. |
