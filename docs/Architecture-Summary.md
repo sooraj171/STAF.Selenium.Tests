@@ -16,7 +16,7 @@
 | Step | What Happens |
 |------|----------------|
 | 1 | Developer opens the repo in Cursor or VS Code. |
-| 2 | Editor reads `.cursor/mcp.json` or `.vscode/mcp.json` and starts `MCPAgent/publish/mcp-sharp-staf-selenium.exe`. |
+| 2 | Editor reads `.cursor/mcp.json` (Cursor) or solution `.mcp.json` (VS Code) and starts `MCPAgent/publish/mcp-sharp-staf-selenium.exe`. |
 | 3 | Editor talks to this process over the **Model Context Protocol** (JSON-RPC over stdio). |
 | 4 | When the user asks the AI to “open Chrome and take a screenshot” or “generate a STAF login test,” the AI can call **tools** provided by this process. |
 | 5 | The MCP Agent either (a) drives a browser via Selenium, or (b) returns STAF-style C# code. The AI/editor may then create or edit files in the repo. |

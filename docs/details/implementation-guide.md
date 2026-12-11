@@ -263,6 +263,7 @@ Reference: @STAFTests/Pages/LoginPage.cs
 ### Configuration Files
 
 VS Code automatically uses:
+- `.mcp.json` ← MCP servers (`mcpServers`; set `ADO_ORG` for azure-devops)
 - `.vscode/settings.json` ← Test settings
 - `.vscode/README.md` ← This IDE's setup guide
 - `.github/copilot-instructions.md` ← Rules & patterns

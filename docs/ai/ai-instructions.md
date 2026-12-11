@@ -72,7 +72,7 @@ Attach with `@docs/ai/ai-instructions.md` **only** when generating Pages, Action
 ## 7. Driver and browser overrides
 
 - Use **`driver`** from `TestBaseClass`.
-- Optional overrides (see commented samples in `WebDriverExtensionsSamplesTests`, `ParaTests`): `SetChromeOptions`, `GetBrowserDriverObject` — **API surface is on the base package**; follow samples, do not invent members.
+- Optional overrides (see commented `SetChromeOptions` in `ParaTests`): `SetChromeOptions`, `GetBrowserDriverObject` — **API surface is on the base package**; follow samples, do not invent members.
 
 ---
 

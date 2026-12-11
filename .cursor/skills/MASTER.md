@@ -11,6 +11,7 @@
 | **UI Test** | Adding test methods to existing actions | [staf-ui-test/SKILL.md](./staf-ui-test/SKILL.md) | Quick workflow for `[TestMethod]` in test classes |
 | **Page + Action** | Creating new screen objects and flows | [staf-page-action/SKILL.md](./staf-page-action/SKILL.md) | Full POM pattern: Page → Action → Test chain |
 | **API Test** | REST API testing with RestSharp | [staf-api-test/SKILL.md](./staf-api-test/SKILL.md) | Requests → DTOs → Test methods |
+| **ADO or Jira test case** | Azure DevOps or Jira test case → playback → draft UI test | [staf-ado-testcase/SKILL.md](./staf-ado-testcase/SKILL.md) | Draft test in `STAFTests/Tests/Draft/`, then the user moves it |
 
 ---
 
@@ -164,6 +165,18 @@ public async Task GetUsers_Page1_ReturnsSuccess()
 
 ---
 
+### 4. ADO test case (`staf-ado-testcase`)
+
+**When:** An Azure DevOps or Jira test case should become a UI test.  
+**Browser:** Playwright MCP plays the steps.  
+**Saved code:** Page + Action + a test in `STAFTests/Tests/Draft/` that inherits `TestBaseClass`.  
+**Auth:** Ask integrated sign-in or a PAT in `STAFTests/ado.local.json` before any Azure call.  
+**After a green run:** Leave the file in Draft. The user moves it to `STAFTests/Tests/`.
+
+**See:** [staf-ado-testcase/SKILL.md](./staf-ado-testcase/SKILL.md)
+
+---
+
 ## Workflow Decision Tree
 
 ```
@@ -179,6 +192,11 @@ Starting a new task?
 │  └─→ Page + Action Skill (staf-page-action)
 │      └─ Create Page → Create Action → Update ai-index.json
 │         └─ Then create tests (staf-ui-test)
+│
+├─ "Automate an Azure DevOps or Jira test case"
+│  └─→ ADO test case Skill (staf-ado-testcase)
+│      └─ Ask Azure sign-in or Jira email + API token, play the steps,
+│         write Page + Action + test under Tests/Draft, run that test
 │
 ├─ "Test a REST API"
 │  └─→ API Test Skill (staf-api-test)

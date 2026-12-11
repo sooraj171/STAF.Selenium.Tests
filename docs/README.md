@@ -2,12 +2,14 @@
 
 Reference material for **STAF.Selenium.Tests** — the sample solution for [STAF.UI.API](https://www.nuget.org/packages/STAF.UI.API) **4.4.4** on **.NET 10**.
 
-Package versions are listed in the [root README](../README.md#nuget-packages). MCP servers (**selenium-staf** and **azure-devops**) are documented in [MCPAgent/README.md](../MCPAgent/README.md).
+Package versions are listed in [Getting started](getting-started/README.md#packages). MCP servers (**selenium-staf** and **azure-devops**) are documented in [MCPAgent/README.md](../MCPAgent/README.md).
 
 ## User guide
 
 | Resource | Description |
 |----------|-------------|
+| [getting-started/README.md](getting-started/README.md) | Clone, build, run, reports, layout, package versions |
+| [test-cases/README.md](test-cases/README.md) | Azure DevOps or Jira test case → draft UI test |
 | [STAF-Framework-User-Guide.html](STAF-Framework-User-Guide.html) | Framework overview, reporting, and architecture (open in a browser) |
 | [STAF-Framework-Architecture-and-User-Guide.pdf](STAF-Framework-Architecture-and-User-Guide.pdf) | Same content as PDF |
 | [Architecture-Summary.md](Architecture-Summary.md) | One-page architecture and MCP overview |

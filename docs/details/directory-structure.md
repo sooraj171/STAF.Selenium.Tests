@@ -7,6 +7,11 @@ Complete overview of all newly created files and their purposes.
 ## 📁 Root-Level Files
 
 ```
+.mcp.json                      ← Solution-folder MCP config
+│   • VS Code Copilot: `mcpServers` (set ADO_ORG)
+│   • Visual Studio Copilot: `servers` (ado_org prompt)
+│   • `.vscode/mcp.json` is not used
+
 .github/
 ├── copilot-instructions.md    ← Visual Studio GitHub Copilot entry point
 │   • Platform: Visual Studio

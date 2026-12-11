@@ -151,8 +151,8 @@
       "type": "test",
       "file": "STAFTests/Tests/GoogleSearchTest.cs",
       "base": "TestBaseClass",
-      "purpose": "Google → results → LinkedIn fluent chain",
-      "keyMethods": ["VerifyGoogleSearch", "VerifyAmelyaSearch"],
+      "purpose": "One Google search flow; consent or CAPTCHA failure is expected",
+      "keyMethods": ["VerifyGoogleSearch"],
       "dependsOn": ["GoogleHome", "STAF.CF.TestBaseClass"],
       "usedBy": []
     },
@@ -160,8 +160,8 @@
       "type": "test",
       "file": "STAFTests/Tests/ReportingSamplesTests.cs",
       "base": "TestBaseClass",
-      "purpose": "ReportResult + ReportElement samples",
-      "keyMethods": ["Sample_ReportResult_Pass_Fail_Warn_Info", "Sample_ReportElement_Exists_IsDisplayed_IsEnabled"],
+      "purpose": "ReportResult and ReportElement on the Parabank login page",
+      "keyMethods": ["Sample_ReportResult_And_ReportElement_OnLoginPage"],
       "dependsOn": ["LoginPage", "STAF.CF.TestBaseClass"],
       "usedBy": []
     },
@@ -169,17 +169,8 @@
       "type": "test",
       "file": "STAFTests/Tests/WebDriverExtensionsSamplesTests.cs",
       "base": "TestBaseClass",
-      "purpose": "WaitForDocumentReady and related extensions",
-      "keyMethods": [],
-      "dependsOn": ["STAF.CF.TestBaseClass"],
-      "usedBy": []
-    },
-    "BrowserOverrideSamplesTests": {
-      "type": "test",
-      "file": "STAFTests/Tests/WebDriverExtensionsSamplesTests.cs",
-      "base": "TestBaseClass",
-      "purpose": "Browser override samples (same file as WebDriverExtensionsSamplesTests)",
-      "keyMethods": [],
+      "purpose": "WaitForDocumentReady and tab count",
+      "keyMethods": ["Sample_WaitForDocumentReady_And_TabCount"],
       "dependsOn": ["STAF.CF.TestBaseClass"],
       "usedBy": []
     },
@@ -197,7 +188,7 @@
       "file": "STAFTests/Tests/ExcelTests.cs",
       "base": "TestBaseAPI",
       "purpose": "ExcelDriver samples; temp copies for parallel safety",
-      "keyMethods": ["CompareExcel"],
+      "keyMethods": ["CompareExcel", "Sample_Excel_ReadCounts_SetCell_And_ReadBack"],
       "dependsOn": ["STAF.CF.Excel.ExcelDriver", "STAF.CF.TestBaseAPI"],
       "usedBy": []
     },
@@ -205,8 +196,8 @@
       "type": "test",
       "file": "STAFTests/Tests/DatabaseSamplesTests.cs",
       "base": "TestBaseAPI",
-      "purpose": "DbHelper samples",
-      "keyMethods": [],
+      "purpose": "DbHelper connection and ExecuteScalar when configured",
+      "keyMethods": ["Sample_DbHelper_VerifyConnection_And_ExecuteScalar_WhenConfigured"],
       "dependsOn": ["STAF.CF.TestBaseAPI"],
       "usedBy": []
     },
@@ -214,8 +205,8 @@
       "type": "test",
       "file": "STAFTests/Tests/ProgrammaticReportSamplesTests.cs",
       "base": "TestBaseAPI",
-      "purpose": "Programmatic HTML report generation samples",
-      "keyMethods": [],
+      "purpose": "TestReportGenerator writes one HTML report",
+      "keyMethods": ["Sample_Programmatic_Report_WritesHtml"],
       "dependsOn": ["STAF.CF.TestBaseAPI"],
       "usedBy": []
     }
