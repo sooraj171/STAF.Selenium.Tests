@@ -2,7 +2,7 @@
 
 Sample project for the [STAF](https://github.com/sooraj171/STAF) test framework ([STAF.UI.API](https://www.nuget.org/packages/STAF.UI.API) on NuGet). Download it, run the included tests, or ask Cursor, GitHub Copilot, or Visual Studio to write the next test in the same style.
 
-**Tags:** `STAF` `STAF.UI.API` `Selenium` `C#` `MSTest` `.NET 10` `UI automation` `page object model` `API testing` `Azure DevOps` `Jira` `MCP`
+**Tags:** `STAF` `STAF.UI.API` `Selenium` `C#` `MSTest` `.NET 10` `UI automation` `page object model` `API testing` `Azure DevOps` `Jira` `MCP` `AI test generation`
 
 ## Download and run
 
